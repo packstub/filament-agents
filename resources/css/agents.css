@@ -33,6 +33,7 @@
 .fi-agent-drawer-panel { position: relative; display: flex; flex-direction: column; width: min(32rem, 100vw); height: 100%; background: #fff; box-shadow: -10px 0 40px rgb(0 0 0 / 0.2); }
 .dark .fi-agent-drawer-panel { background: var(--gray-950); }
 [dir=rtl] .fi-agent-drawer-panel { box-shadow: 10px 0 40px rgb(0 0 0 / 0.2); }
+.fi-agent-drawer-panel:focus { outline: none; }
 .fi-agent-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.625rem; padding-inline: 1rem 0.75rem; border-bottom: 1px solid rgb(0 0 0 / 0.08); font-size: 0.875rem; font-weight: 600; color: var(--gray-900); }
 .dark .fi-agent-drawer-head { border-color: rgb(255 255 255 / 0.1); color: #fff; }
 .fi-agent-drawer-head span { display: inline-flex; align-items: center; gap: 0.375rem; }
@@ -40,7 +41,7 @@
 .fi-agent-drawer-actions { display: inline-flex; align-items: center; gap: 0.125rem; }
 .fi-agent-drawer-frame { flex: 1; width: 100%; border: 0; background: transparent; }
 .fi-agent-drawer-kbd { margin-inline-start: 0.375rem; padding: 0.0625rem 0.375rem; border-radius: 0.25rem; border: 1px solid rgb(0 0 0 / 0.12); font-size: 0.6875rem; font-family: ui-monospace, monospace; color: var(--gray-500); }
-.dark .fi-agent-drawer-kbd { border-color: rgb(255 255 255 / 0.15); }
+.dark .fi-agent-drawer-kbd { border-color: rgb(255 255 255 / 0.15); color: var(--gray-400); }
 
 /* The sidebar: pinned chats first, with a bookmark. */
 .fi-sidebar-chats-pin { width: 0.875rem; height: 0.875rem; flex: none; color: var(--primary-500); }
@@ -51,6 +52,7 @@
 .fi-chat-table-compact .fi-ta-header-description { font-size: 0.75rem; margin-top: 0; }
 .fi-chat-table-compact .fi-ta-header-toolbar { padding: 0.25rem 0.5rem; }
 .fi-chat-table-compact .fi-ta-header-cell { padding-block: 0.375rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--gray-500); }
+.dark .fi-chat-table-compact .fi-ta-header-cell { color: var(--gray-400); }
 .fi-chat-table-compact .fi-ta-header-cell .fi-ta-header-cell-sort-btn { font-size: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
 .fi-chat-table-compact .fi-ta-text { padding-block: 0.5rem; }
 .fi-chat-table-compact .fi-ta-actions { gap: 0.625rem; }

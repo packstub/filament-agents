@@ -165,6 +165,8 @@ class AgentAccess extends Page implements HasTable
         $titles = collect($this->toolTitles());
 
         return $table
+            ->modelLabel(__('agent access token'))
+            ->pluralModelLabel(__('agent access tokens'))
             ->query(Sanctum::$personalAccessTokenModel::query()
                 ->where('tokenable_type', auth()->user()?->getMorphClass())
                 ->where('tokenable_id', auth()->id())

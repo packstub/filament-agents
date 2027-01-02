@@ -21,6 +21,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Laravel\Ai\Models\Conversation;
 use Laravel\Ai\Models\ConversationMessage;
@@ -100,6 +101,8 @@ class Chats extends Page implements HasTable
         $matching = fn (string $column, mixed $value) => ConversationClassification::query()->select('conversation_id')->where($column, $value);
 
         $table = $table
+            ->modelLabel(__('Chat'))
+            ->pluralModelLabel(__('Chats'))
             ->query(fn () => $own()
                 ->when($classified, fn (Builder $query) => $query->addSelect(['topic' => $classification('topic'), 'sentiment' => $classification('sentiment'), 'resolved' => $classification('resolved')]))
                 ->orderByRaw('case when id in ('.$pinned->toRawSql().') then 0 else 1 end'))
@@ -119,7 +122,10 @@ class Chats extends Page implements HasTable
                     ),
             ] : [])
             ->columns([
-                IconColumn::make('pinned')->label('')
+                IconColumn::make('pinned')
+                    // The header is for screen readers only, and the tooltip is the icon's text alternative.
+                    ->label(new HtmlString('<span class="fi-sr-only">'.e(__('Pinned')).'</span>'))
+                    ->tooltip(fn (bool $state) => $state ? __('Pinned') : null)
                     ->state(fn (Conversation $c) => AgentPinnedConversation::query()->where('conversation_id', $c->id)->exists())
                     ->icon(fn (bool $state) => $state ? Heroicon::Bookmark : null)
                     ->color('primary')

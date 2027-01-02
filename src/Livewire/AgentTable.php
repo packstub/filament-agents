@@ -77,7 +77,11 @@ class AgentTable extends Component implements HasActions, HasSchemas, HasTable
         $resource = AgentResources::find($this->resource);
         abort_unless($resource::canViewAny(), 403);
 
-        $table = $resource::table($table)->deferLoading(false);
+        // The list page would hand the table the resource's names; without them Filament reads English ones off the model.
+        $table = $resource::table($table
+            ->modelLabel($resource::getModelLabel())
+            ->pluralModelLabel($resource::getPluralModelLabel()))
+            ->deferLoading(false);
 
         $page = $resource::hasPage('view') ? 'view' : ($resource::hasPage('edit') ? 'edit' : null);
         $url = $page ? fn (Model $record) => $resource::getUrl($page, ['record' => $record]) : null;

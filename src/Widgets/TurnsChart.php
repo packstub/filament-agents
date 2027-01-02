@@ -3,6 +3,7 @@
 namespace Packstub\FilamentAgents\Widgets;
 
 use Filament\Widgets\ChartWidget;
+use Illuminate\Contracts\View\View;
 use Packstub\Agents\Models\AgentTurn;
 use Packstub\FilamentAgents\Pages\TurnLog;
 
@@ -43,6 +44,12 @@ class TurnsChart extends ChartWidget
                 ['label' => __('Failed'), 'data' => $days->map(fn ($day) => $count($day->toDateString(), AgentTurn::FAILED))->all(), 'backgroundColor' => 'rgba(239, 68, 68, 0.7)', 'borderRadius' => 4],
             ],
         ];
+    }
+
+    /** The chart's numbers as a table for screen readers, which cannot read the canvas. */
+    public function getChartAssistiveContent(): View
+    {
+        return view('packstub-agents::embeds.chart-data', ['title' => $this->getHeading(), 'data' => $this->getCachedData()]);
     }
 
     protected function getOptions(): array

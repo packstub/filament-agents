@@ -2,6 +2,16 @@
 
 All notable changes to `packstub/filament-agents` are documented here.
 
+## Unreleased
+
+The panel's pages work better with a screen reader and the keyboard, in every language.
+
+- Fixed: a screen reader was told "personal access tokens" in English on the Agent access page; that table, the Chats page, the turn log and the tables in answers are now named in the reader's language
+- The slide-over takes the focus when it opens, keeps the page behind it out of reach and gives the focus back when it closes; Esc and the shortcut also close it from inside the chat
+- The numbers of a chart in an answer, and of the turn log's chart, are written out for screen readers
+- Pinned chats are announced as pinned, in the sidebar and on the Chats page
+- A new token and its snippets can be scrolled with the keyboard, and small grey text in the sidebar and in answer tables has more contrast
+
 ## 1.21.0 — 2026-11-25
 
 Correct a proposed change on the approval card before approving it.
