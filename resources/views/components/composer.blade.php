@@ -104,8 +104,7 @@
             x-on:blur="setTimeout(() => closePicker(), 150)"
             x-on:paste="pasteFiles($event)"
             aria-label="{{ $placeholder }}"
-            aria-autocomplete="list"
-            x-bind:aria-expanded="picker.open"
+            @unless ($standalone) aria-autocomplete="list" @endunless
             @if ($autofocus) autofocus @endif
         ></textarea>
         <div class="fi-agent-composer-actions">
@@ -129,7 +128,7 @@
                             <x-filament::dropdown.header>{{ AgentModels::providerLabel($modelProvider) }}</x-filament::dropdown.header>
                         @endif
                         @foreach ($entries as $key => $entry)
-                            <x-filament::dropdown.list.item :class="$key === $picked ? 'fi-agent-composer-model-picked' : ''" wire:click="$set('model', '{{ $key }}')" x-on:click="close()">
+                            <x-filament::dropdown.list.item :class="$key === $picked ? 'fi-agent-composer-model-picked' : ''" wire:click="$set('model', '{{ $key }}')" x-on:click="close()" :aria-current="$key === $picked ? 'true' : null">
                                 <span class="fi-agent-composer-model-option">
                                     <span class="fi-agent-composer-model-label">{{ $entry['label'] }}</span>
                                     @if ($entry['detail'])

@@ -12,6 +12,7 @@
     style="height: 18rem"
 >
     <canvas x-ref="canvas" role="img" aria-label="{{ $chart['title'] }}" style="width: 100%; height: 100%"></canvas>
+    <div class="fi-sr-only">@include('packstub-agents::embeds.chart-data', ['title' => $chart['title'], 'data' => $chart['data']])</div>
     <span x-ref="backgroundColorElement" class="fi-wi-chart-bg-color"></span>
     <span x-ref="borderColorElement" class="fi-wi-chart-border-color"></span>
     <span x-ref="gridColorElement" class="fi-wi-chart-grid-color"></span>

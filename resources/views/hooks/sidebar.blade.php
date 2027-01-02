@@ -17,17 +17,18 @@
 @if ($show)
     <div class="fi-sidebar-chats mt-4 border-t border-gray-200 pt-4 dark:border-white/10">
         <div class="flex items-center justify-between px-2">
-            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('Chats') }}</span>
+            <span id="fi-sidebar-chats-label" class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Chats') }}</span>
             <a href="{{ Chat::getUrl() }}" class="rounded p-1 text-gray-400 hover:text-primary-600" title="{{ __('New chat') }}" aria-label="{{ __('New chat') }}">
                 <x-filament::icon icon="heroicon-m-plus" class="h-4 w-4" />
             </a>
         </div>
-        <ul class="mt-2 space-y-0.5">
+        <ul class="mt-2 space-y-0.5" aria-labelledby="fi-sidebar-chats-label">
             @foreach ($pinned->concat($chats) as $chat)
                 <li>
                     <a href="{{ Chat::getUrl(['conversation' => $chat->id]) }}" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm {{ $current === $chat->id ? 'bg-gray-100 text-primary-600 dark:bg-white/5' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5' }}" @if ($current === $chat->id) aria-current="page" @endif>
                         @if (in_array($chat->id, $pinnedIds, true))
                             <x-filament::icon icon="heroicon-s-bookmark" class="fi-sidebar-chats-pin" />
+                            <span class="fi-sr-only">{{ __('Pinned') }}</span>
                         @else
                             <x-filament::icon icon="heroicon-o-chat-bubble-left" class="h-4 w-4 shrink-0 text-gray-400" />
                         @endif
@@ -36,10 +37,10 @@
                 </li>
             @endforeach
             @if ($pinned->isEmpty() && $chats->isEmpty())
-                <li class="px-2 py-1.5 text-xs text-gray-400">{{ __('Nothing asked yet.') }}</li>
+                <li class="px-2 py-1.5 text-xs text-gray-500 dark:text-gray-400">{{ __('Nothing asked yet.') }}</li>
             @else
                 <li>
-                    <a href="{{ Chats::getUrl() }}" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5">
+                    <a href="{{ Chats::getUrl() }}" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5">
                         <x-filament::icon icon="heroicon-m-ellipsis-horizontal" class="h-4 w-4 shrink-0 text-gray-400" />
                         <span>{{ __('All chats') }}</span>
                     </a>

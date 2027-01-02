@@ -3,11 +3,11 @@
         <x-filament::section icon="heroicon-o-key" icon-color="success">
             <x-slot name="heading">{{ __('Your new token') }}</x-slot>
             <x-slot name="description">{{ __('Copy it now — it is shown only once.') }}</x-slot>
-            <pre class="overflow-x-auto rounded-lg bg-gray-950 p-3 text-xs text-white">{{ $plainTextToken }}</pre>
+            <pre tabindex="0" role="region" aria-label="{{ __('Your new token') }}" class="overflow-x-auto rounded-lg bg-gray-950 p-3 text-xs text-white">{{ $plainTextToken }}</pre>
             <p class="mt-4 text-sm font-medium text-gray-700 dark:text-gray-200">{{ __('Claude Code') }}</p>
-            <pre class="mt-1 overflow-x-auto rounded-lg bg-gray-950 p-3 text-xs text-white">claude mcp add --transport http {{ $this->serverSlug() }} {{ $this->mcpUrl() }} --header "Authorization: Bearer {{ $plainTextToken }}"</pre>
+            <pre tabindex="0" role="region" aria-label="{{ __('Claude Code') }}" class="mt-1 overflow-x-auto rounded-lg bg-gray-950 p-3 text-xs text-white">claude mcp add --transport http {{ $this->serverSlug() }} {{ $this->mcpUrl() }} --header "Authorization: Bearer {{ $plainTextToken }}"</pre>
             <p class="mt-4 text-sm font-medium text-gray-700 dark:text-gray-200">{{ __('Claude Desktop / any MCP client') }}</p>
-            <pre class="mt-1 overflow-x-auto rounded-lg bg-gray-950 p-3 text-xs text-white">{ "mcpServers": { "{{ $this->serverSlug() }}": { "type": "http", "url": "{{ $this->mcpUrl() }}", "headers": { "Authorization": "Bearer {{ $plainTextToken }}" } } } }</pre>
+            <pre tabindex="0" role="region" aria-label="{{ __('Claude Desktop / any MCP client') }}" class="mt-1 overflow-x-auto rounded-lg bg-gray-950 p-3 text-xs text-white">{ "mcpServers": { "{{ $this->serverSlug() }}": { "type": "http", "url": "{{ $this->mcpUrl() }}", "headers": { "Authorization": "Bearer {{ $plainTextToken }}" } } } }</pre>
         </x-filament::section>
     @endif
 

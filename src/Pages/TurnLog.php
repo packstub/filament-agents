@@ -91,6 +91,8 @@ class TurnLog extends Page implements HasTable
         $number = fn ($state) => $state === null ? null : number_format((int) $state);
 
         return $table
+            ->modelLabel(__('Turn'))
+            ->pluralModelLabel(__('Turns'))
             ->query(fn () => self::turns())
             ->defaultSort('created_at', 'desc')
             ->columns([
