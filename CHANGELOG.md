@@ -2,7 +2,7 @@
 
 All notable changes to `packstub/filament-agents` are documented here.
 
-## Unreleased
+## 1.22.0 — 2027-01-02
 
 The panel's pages work better with a screen reader and the keyboard, in every language.
 
